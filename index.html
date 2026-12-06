@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nevok Cafe | Artisan Coffee, Fine Pastries &amp; Warm Hospitality</title>
+   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232e1e12'/%3E%3Cpath d='M25 40 C25 65 40 75 50 75 C60 75 72 65 72 40 Z' fill='%23f5e8d3'/%3E%3Cpath d='M72 45 C82 45 82 62 70 62' fill='none' stroke='%23f5e8d3' stroke-width='7' stroke-linecap='round'/%3E%3Cellipse cx='48.5' cy='40' rx='23.5' ry='5' fill='%232e1e12' stroke='%23f5e8d3' stroke-width='3'/%3E%3Cpath d='M36 66 L42 48 L52 63 L58 45' fill='none' stroke='%232e1e12' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cellipse cx='49' cy='24' rx='6' ry='9' transform='rotate(25 49 24)' fill='%23f5e8d3'/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="\style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="\index.html" class="logo">NEVOK CAFE</a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="\index.html" class="active">Home</a></li>
+        <li><a href="\menu.html">Menu</a></li>
+        <li><a href="\about.html">About Us</a></li>
+        <li><a href="\contact.html">Contact &amp; Book</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="cart-btn" onclick="toggleCart()">Tray (<span id="cart-count">0</span>)</button>
+        <button class="hamburger" id="hamburger-btn" aria-label="Toggle Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="container">
+      <h1>Crafted Roast. Golden Moments.</h1>
+      <p>Experience ethically sourced specialty coffee, house-baked artisanal pastries, and lush garden lounge seating at Nevok Cafe.</p>
+      <a href="\menu.html" class="btn btn-gold">Explore Our Menu</a>
+      <a href="\contact.html" class="btn btn-green" style="margin-left: 10px; border: 1px solid #D4AF37;">Reserve a Table</a>
+    </div>
+  </section>
+
+  <!-- Items -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Signature Creations</h2>
+      <p class="section-subtitle">Handpicked favorites roasted in small batches and baked fresh every morning.</p>
+
+      <div class="grid-3">
+        <!-- Item 1 -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=80" alt="Nevok Gold Leaf Latte">
+          <div class="card-body">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3>Nevok Gold Latte</h3>
+                <span class="price-tag">12,000/-</span>
+              </div>
+              <p>Double-shot highland espresso layered with velvety steamed milk, raw wildflower honey, and warm cardamom.</p>
+            </div>
+            <button class="btn btn-green" style="margin-top:16px;" onclick="addToCart('Nevok Gold Latte', 12000)">Add to Tray</button>
+          </div>
+        </article>
+
+        <!-- Item 2 -->
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80" alt="Pistachio Butter Croissant">
+          <div class="card-body">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3>Pistachio Croissant</h3>
+                <span class="price-tag">27,000/-</span>
+              </div>
+              <p>Flaky 27-layer French butter pastry filled with roasted green pistachio cream and crushed almonds.</p>
+            </div>
+            <button class="btn btn-green" style="margin-top:16px;" onclick="addToCart('Pistachio Croissant', 27000)">Add to Tray</button>
+          </div>
+        </article>
+
+        <!-- Item 3 -->
+        <article class="card">
+          <img src="https://images.squarespace-cdn.com/content/v1/57058af18a65e2f19709cb0d/1562194196300-LXUMO7WRVG0KVVVSMZC9/Avocado+and+slow+poached+egg+brioche+sandwich" alt="Avocado & Poached Egg Brioche">
+          <div class="card-body">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3>Emerald Brioche Toast</h3>
+                <span class="price-tag">11,500/-</span>
+              </div>
+              <p>Toasted golden brioche topped with smashed Hass avocado, poached farm eggs, feta, and chili oil.</p>
+            </div>
+            <button class="btn btn-green" style="margin-top:16px;" onclick="addToCart('Emerald Brioche Toast', 11500)">Add to Tray</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide-out order tray -->
+  <aside class="cart-drawer" id="cart-drawer">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #D4AF37; padding-bottom:12px;">
+      <h3>Your Order Tray</h3>
+      <button onclick="toggleCart()" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div style="border-top:2px solid #EEE; padding-top:15px;">
+      <p style="font-size:1.2rem; font-weight:700; margin-bottom:12px;">Total: UGX<span id="cart-total">0</span></p>
+      <button class="btn btn-gold" style="width:100%;" onclick="checkoutOrder()">Place Cafe Order</button>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container grid-3">
+      <div>
+        <h3>NEVOK CAFE</h3>
+        <p>Where forest tranquility meets rich roasted coffee and golden hospitality.</p>
+      </div>
+      <div>
+        <h3>Opening Hours</h3>
+        <p>Mon – Fri: 7:00 AM – 9:00 PM<br>Sat – Sun: 8:00 AM – 10:00 PM</p>
+      </div>
+      <div>
+        <h3>Visit Us</h3>
+        <p>Lumumba Avenue<br>Phone: +256 750643207</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Nevok Cafe. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Link to Shared JavaScript inside script.js -->
+  <script src="\script.js"></script>
+</body>
+</html>

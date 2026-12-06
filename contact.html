@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; Reservations | Nevok Cafe</title>
+   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232e1e12'/%3E%3Cpath d='M25 40 C25 65 40 75 50 75 C60 75 72 65 72 40 Z' fill='%23f5e8d3'/%3E%3Cpath d='M72 45 C82 45 82 62 70 62' fill='none' stroke='%23f5e8d3' stroke-width='7' stroke-linecap='round'/%3E%3Cellipse cx='48.5' cy='40' rx='23.5' ry='5' fill='%232e1e12' stroke='%23f5e8d3' stroke-width='3'/%3E%3Cpath d='M36 66 L42 48 L52 63 L58 45' fill='none' stroke='%232e1e12' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cellipse cx='49' cy='24' rx='6' ry='9' transform='rotate(25 49 24)' fill='%23f5e8d3'/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="\style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="\index.html" class="logo">NEVOK CAFE</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="\index.html">Home</a></li>
+        <li><a href="\menu.html">Menu</a></li>
+        <li><a href="\about.html">About Us</a></li>
+        <li><a href="\contact.html" class="active">Contact &amp; Book</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="cart-btn" onclick="toggleCart()">Tray (<span id="cart-count">0</span>)</button>
+        <button class="hamburger" id="hamburger-btn">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <h1 class="section-title">Reserve a Table &amp; Contact Us</h1>
+      <p class="section-subtitle">Book a cozy table in our garden atrium or send us a message regarding catering and private events.</p>
+
+      <div class="grid-3">
+        <!-- Contact Card Information -->
+        <div class="form-box" style="background-color: var(--green-dark); color: var(--white); border-left: 5px solid var(--gold);">
+          <h3 style="color: var(--gold); margin-bottom: 16px;">Cafe Details</h3>
+          <p style="margin-bottom: 14px;"><strong>Address:</strong><br>Lumumba Avenue, Garden City Mall</p>
+          <p style="margin-bottom: 14px;"><strong>Phone:</strong><br>+256 750643207</p>
+          <p style="margin-bottom: 14px;"><strong>Email:</strong><br>hello@nevokcafe.com</p>
+          <p><strong>Hours:</strong><br>Mon–Fri: 7:00 AM – 9:00 PM<br>Sat–Sun: 8:00 AM – 10:00 PM</p>
+        </div>
+
+        <!-- Interactive Booking Form -->
+        <div class="form-box" style="grid-column: span 2;">
+          <h3 style="color: var(--green-dark); margin-bottom: 18px;">Table &amp; Event Booking Form</h3>
+          <form id="booking-form">
+            <div class="form-group">
+              <label for="guest-name">Full Name</label>
+              <input type="text" id="guest-name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="guest-email">Email Address</label>
+              <input type="email" id="guest-email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="grid-3" style="gap: 15px;">
+              <div class="form-group">
+                <label for="booking-date">Preferred Date</label>
+                <input type="date" id="booking-date" required>
+              </div>
+
+              <div class="form-group">
+                <label for="booking-time">Preferred Time</label>
+                <input type="time" id="booking-time" required>
+              </div>
+
+              <div class="form-group">
+                <label for="guest-count">Number of Guests</label>
+                <select id="guest-count">
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="6+">6+ Guests (Group)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="special-notes">Special Requests or Catering Inquiry</label>
+              <textarea id="special-notes" rows="3" placeholder="Dietary preferences, patio seating, or event details..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-gold">Confirm Reservation</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="cart-drawer" id="cart-drawer">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #D4AF37; padding-bottom:12px;">
+      <h3>Your Order Tray</h3>
+      <button onclick="toggleCart()" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div style="border-top:2px solid #EEE; padding-top:15px;">
+      <p style="font-size:1.2rem; font-weight:700; margin-bottom:12px;">Total: UGX<span id="cart-total">0</span></p>
+      <button class="btn btn-gold" style="width:100%;" onclick="checkoutOrder()">Place Cafe Order</button>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Nevok Cafe. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="\script.js"></script>
+</body>
+</html>

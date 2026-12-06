@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu | Nevok Cafe</title>
+   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232e1e12'/%3E%3Cpath d='M25 40 C25 65 40 75 50 75 C60 75 72 65 72 40 Z' fill='%23f5e8d3'/%3E%3Cpath d='M72 45 C82 45 82 62 70 62' fill='none' stroke='%23f5e8d3' stroke-width='7' stroke-linecap='round'/%3E%3Cellipse cx='48.5' cy='40' rx='23.5' ry='5' fill='%232e1e12' stroke='%23f5e8d3' stroke-width='3'/%3E%3Cpath d='M36 66 L42 48 L52 63 L58 45' fill='none' stroke='%232e1e12' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cellipse cx='49' cy='24' rx='6' ry='9' transform='rotate(25 49 24)' fill='%23f5e8d3'/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="\style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="\index.html" class="logo">NEVOK CAFE</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="\index.html">Home</a></li>
+        <li><a href="\menu.html" class="active">Menu</a></li>
+        <li><a href="\about.html">About Us</a></li>
+        <li><a href="\contact.html">Contact &amp; Book</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="cart-btn" onclick="toggleCart()">Tray (<span id="cart-count">0</span>)</button>
+        <button class="hamburger" id="hamburger-btn">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <h1 class="section-title">Our Full Menu</h1>
+      <p class="section-subtitle">Filter by category to explore our specialty coffees, cold brews, bakery items, and all-day brunch plates.</p>
+
+      <!-- Category Filter Buttons -->
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterMenu('all', this)">All Items</button>
+        <button class="filter-btn" onclick="filterMenu('coffee', this)">Hot &amp; Cold Coffee</button>
+        <button class="filter-btn" onclick="filterMenu('bakery', this)">Artisan Bakery</button>
+        <button class="filter-btn" onclick="filterMenu('brunch', this)">All-Day Brunch</button>
+      </div>
+
+      <!-- Menu Items Grid -->
+      <div class="grid-3">
+        <article class="card menu-card" data-category="coffee">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" alt="Single Origin Espresso">
+          <div class="card-body">
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                <h3>Single-Origin Espresso</h3>
+                <span class="price-tag">15,000/-</span>
+              </div>
+              <p>Rich, full-bodied double shot with dark chocolate and toasted hazelnut notes.</p>
+            </div>
+            <button class="btn btn-green" style="margin-top:15px;" onclick="addToCart('Single-Origin Espresso', 15000)">Add to Tray</button>
+          </div>
+        </article>
+
+        <article class="card menu-card" data-category="coffee">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80" alt="Caramel Cold Brew">
+          <div class="card-body">
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                <h3>Salted Caramel Cold Brew</h3>
+                <span class="price-tag">17,500/-</span>
+              </div>
+              <p>18-hour slow-steeped cold brew topped with house-made salted caramel cold foam.</p>
+            </div>
+            <button class="btn btn-green" style="margin-top:15px;" onclick="addToCart('Salted Caramel Cold Brew', 17500)">Add to Tray</button>
+          </div>
+        </article>
+
+        <article class="card menu-card" data-category="bakery">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80" alt="Dark Mocha Tart">
+          <div class="card-body">
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                <h3>70% Dark Mocha Tart</h3>
+                <span class="price-tag">60,000/-</span>
+              </div>
+              <p>Crisp cocoa shortcrust filled with espresso-infused Belgian dark chocolate ganache.</p>
+            </div>
+            <button class="btn btn-green" style="margin-top:15px;" onclick="addToCart('70% Dark Mocha Tart', 60000)">Add to Tray</button>
+          </div>
+        </article>
+
+        <article class="card menu-card" data-category="bakery">
+          <img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=800&q=80" alt="Cinnamon Cardamom Roll">
+          <div class="card-body">
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                <h3>Cardamom Swirl Brioche</h3>
+                <span class="price-tag">35,000</span>
+              </div>
+              <p>Warm braided sweet dough glazed with vanilla bean syrup and freshly ground green cardamom.</p>
+            </div>
+            <button class="btn btn-green" style="margin-top:15px;" onclick="addToCart('Cardamom Swirl Brioche', 35000)">Add to Tray</button>
+          </div>
+        </article>
+
+        <article class="card menu-card" data-category="brunch">
+          <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=800&q=80" alt="Golden Honey Pancakes">
+          <div class="card-body">
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                <h3>Golden Ricotta Pancakes</h3>
+                <span class="price-tag">12,000/-</span>
+              </div>
+              <p>Three fluffy lemon-ricotta pancakes served with berry compote, mascarpone, and maple syrup.</p>
+            </div>
+            <button class="btn btn-green" style="margin-top:15px;" onclick="addToCart('Golden Ricotta Pancakes', 12000)">Add to Tray</button>
+          </div>
+        </article>
+
+        <article class="card menu-card" data-category="brunch">
+          <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80" alt="Smoked Turkey Pesto Panini">
+          <div class="card-body">
+            <div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                <h3>Forest Pesto Panini</h3>
+                <span class="price-tag">20,000/-</span>
+              </div>
+              <p>Grilled sourdough pressed with basil-pine nut pesto, aged provolone, roasted peppers, and turkey.</p>
+            </div>
+            <button class="btn btn-green" style="margin-top:15px;" onclick="addToCart('Forest Pesto Panini', 20000)">Add to Tray</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide-out Order Tray -->
+  <aside class="cart-drawer" id="cart-drawer">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #D4AF37; padding-bottom:12px;">
+      <h3>Your Order Tray</h3>
+      <button onclick="toggleCart()" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div style="border-top:2px solid #EEE; padding-top:15px;">
+      <p style="font-size:1.2rem; font-weight:700; margin-bottom:12px;">Total: UGX<span id="cart-total">0</span></p>
+      <button class="btn btn-gold" style="width:100%;" onclick="checkoutOrder()">Place Cafe Order</button>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Nevok Cafe. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="\script.js"></script>
+</body>
+</html>

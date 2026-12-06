@@ -1,0 +1,358 @@
+
+/*css variables (brand color palette)*/
+:root {
+  --green-dark: #1B4332;      /* Primary brand forest green for headers & cards */
+  --green-light: #2D6A4F;     /* Lighter green for hover states */
+  --coffee-brown: #3E2723;    /* Deep espresso brown for text & footer */
+  --coffee-medium: #5D4037;   /* Softer brown for subheadings */
+  --gold: #D4AF37;            /* Gold for borders, prices, and accents */
+  --gold-hover: #B8962E;      /* Darker gold when hovering over buttons */
+  --cream-bg: #FAF7F2;        /* Warm off-white background for readability */
+  --white: #FFFFFF;           /* Pure white for card surfaces */
+  --shadow: 0 8px 24px rgba(62, 39, 35, 0.12); /* Soft coffee-tinted shadow */
+}
+
+/*Global reset & typography*/
+* {
+  margin: 0;                  /* Removes default browser outer spacing */
+  padding: 0;                 /* Removes default browser inner spacing */
+  box-sizing: border-box;     /* Ensures padding doesn't increase element width */
+}
+
+body {
+  font-family: 'Inter', sans-serif; /* Clean, modern font for body text */
+  background-color: var(--cream-bg);
+  color: var(--coffee-brown); /* sets an element's text color using a prorperty called css variable*/
+  line-height: 1.6;           /* Comfortable vertical spacing between text lines */
+}
+
+h1, h2, h3, .logo {
+  font-family: 'Playfair Display', serif; /* Classic editorial font for headings */
+}
+
+a {
+  text-decoration: none;      /* Removes default blue underlines from links */
+  color: inherit; /* ensure links inherit the text color of their parent element */
+}
+
+img {
+  max-width: 100%;            /* Prevents images from overflowing containers */
+  display: block;             /* Removes tiny bottom whitespace under images */
+}
+
+.container {
+  max-width: 1200px;          /* Centers content on large desktop monitors */
+  margin: 0 auto;             /* Equal left and right auto margins */
+  padding: 0 20px;            /* Breathing room on mobile screens */
+}
+
+/*navigation bar (sticky header)*/
+.navbar {
+  background-color: var(--green-dark);
+  color: var(--white);
+  position: sticky;           /* Keeps menu bar glued to top while scrolling */
+  top: 0;
+  z-index: 1000;              /* Ensures navbar stays above images and cards */
+  border-bottom: 3px solid var(--gold);
+}
+
+.nav-container {
+  display: flex;              /* Places logo, links, and cart side-by-side */
+  justify-content: space-between; /* distributes items evenly in a flex container with space between them */
+  align-items: center; /* vertically centers items in a row */
+  height: 75px;
+}
+
+.logo {
+  font-size: 1.8rem; /* sets an element's font size to 1.8 times(28.8px) the size of the root element's font size */
+  font-weight: 700; /* sets the thickness(boldness) of text characters*/
+  color: var(--gold);
+  letter-spacing: 1px; /* controls the spacing between letters in a text */
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;           /* Removes bullet points from navigation list */
+  gap: 28px;                  /* Equal spacing between menu links */
+}
+
+.nav-links a {
+  font-weight: 500;
+  transition: color 0.3s ease; /* animates color changes smoothly over 0.3 secs instead of snapping instantly */
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--gold);         /* Highlights current active page in gold */
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Cart Button & Mobile Hamburger */
+.cart-btn {
+  background-color: var(--gold);
+  color: var(--coffee-brown);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hamburger {
+  display: none;              /* Hidden on desktop; shown on mobile screens */
+  background: none;
+  border: none;
+  color: var(--gold);
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/*Hero Section & Buttons*/
+.hero {
+  background: linear-gradient(rgba(27, 67, 50, 0.8), rgba(62, 39, 35, 0.85)),
+              url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1600&q=80') center/cover;
+  color: var(--white);
+  text-align: center;
+  padding: 120px 20px;
+}
+
+.hero h1 {
+  font-size: 3.2rem;
+  color: var(--gold);
+  margin-bottom: 16px; /* sets an outer spacing area below an element */
+}
+
+.hero p {
+  max-width: 650px; /* sets the maximum width an element can grow to */
+  margin: 0 auto 30px; /* centers the paragraph and adds spacing below it */
+  font-size: 1.15rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-gold {
+  background-color: var(--gold);
+  color: var(--coffee-brown);
+}
+
+.btn-gold:hover {
+  background-color: var(--gold-hover);
+  transform: translateY(-2px); /* Subtle upward lift on hover */
+}
+
+.btn-green {
+  background-color: var(--green-dark);
+  color: var(--white);
+}
+
+.btn-green:hover {
+  background-color: var(--green-light);
+}
+
+/*Sections, grids & cards*/
+.section {
+  padding: 70px 0;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.4rem;
+  color: var(--green-dark);
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--coffee-medium);
+  max-width: 600px;
+  margin: 0 auto 45px;
+}
+
+.grid-3 {
+  display: grid;
+  /* Automatically fits as many 300px cards per row as the screen allows */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: var(--white);
+  border-radius: 12px; /* rounds the corners of the card */
+  overflow: hidden;           /* Clips image corners to match card radius */
+  box-shadow: var(--shadow); /* attaches a soft coffee-tinted shadow to the card */
+  border-top: 4px solid var(--gold); /* adds a gold accent line at the top of the card */
+  display: flex;
+  flex-direction: column; /* rotates the card's content vertically from top to bottom */
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;          /* Crops photo cleanly without stretching */
+}
+
+.card-body {
+  padding: 24px;
+  flex-grow: 1;               /* Pushes buttons to the bottom evenly */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.price-tag {
+  color: var(--green-dark);
+  font-weight: 700;
+  font-size: 1.2rem;
+  background: rgba(212, 175, 55, 0.2);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+/*menu filter tabs & forms*/
+.filter-bar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.filter-btn {
+  padding: 8px 20px;
+  border: 2px solid var(--green-dark);
+  background: transparent;
+  color: var(--green-dark);
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--green-dark);
+  color: var(--gold);
+}
+
+.form-box {
+  background: var(--white);
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  border-left: 5px solid var(--green-dark);
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #CCC;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+/*Slide-out cart drawer & footer*/
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: -400px;              /* Hidden off-screen to the right by default */
+  width: 360px;
+  max-width: 90vw;
+  height: 100vh;
+  background: var(--white);
+  box-shadow: -5px 0 25px rgba(0, 0, 0, 0.2);
+  z-index: 2000; /* sets the stackig order of the cart drawer above other elements */
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  transition: right 0.35s ease; /* Smooth slide-in animation */
+}
+
+.cart-drawer.open {
+  right: 0;                   /* Slides into view when .open class is added */
+}
+
+.cart-items {
+  flex-grow: 1;
+  overflow-y: auto; /* controls what happens when content overflows the cart items container */
+  margin: 20px 0;
+}
+
+.cart-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #EEE;
+}
+
+.footer {
+  background-color: var(--coffee-brown);
+  color: var(--cream-bg);
+  padding: 50px 0 25px;
+  border-top: 4px solid var(--gold);
+  margin-top: 60px;
+}
+
+.footer h3 {
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 35px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.9rem;
+}
+
+/* Responsive mobile media queries */
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;           /* Shows hamburger icon on tablets & phones */
+  }
+
+  .nav-links {
+    display: none;            /* Hides horizontal links on small screens */
+    flex-direction: column;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    background-color: var(--green-dark);
+    padding: 20px;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  .nav-links.show {
+    display: flex;            /* Displays dropdown menu when toggled */
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+}
